@@ -26,42 +26,43 @@
     <link rel="stylesheet" href="../static/globals.css" />
 </head>
 
-<body>
-    <header>
-        <nav>
-            <a href="/">
-                <h2 class="nav-title">김규민</h2>
-                <span>gyumingim</span>
-            </a>
-        </nav>
-    </header>
-    <main>
+<body class="align-center">
+    <main class="paper">
+        <header>
+            <nav>
+                <a href="/">
+                    <h2 class="nav-title">김규민</h2>
+                    <span>gyumingim</span>
+                </a>
+            </nav>
+        </header>
         <div class="header-container">
             {% set navs = [
-                {"name": "About", "icon": "👤", "url": "/", "key": "about"},
-                {"name": "Awards", "icon": "🏆", "url": "/award", "key": "award"},
-                {"name": "Works", "icon": "💼", "url": "/work", "key": "work"},
-                {"name": "Article", "icon": "📝", "url": "/article", "key": "article"},
-                {"name": "Books", "icon": "📖", "url": "/book", "key": "book"},
-                {"name": "Games", "icon": "🎮", "url": "/game", "key": "game"},
-                {"name": "Musics", "icon": "🎵", "url": "/music", "key": "music"},
-                {"name": "Docs", "icon": "📚", "url": "/doc", "key": "doc"}
+            {"name": "About", "icon": "👤", "url": "/", "key": "about"},
+            {"name": "Awards", "icon": "🏆", "url": "/award", "key": "award"},
+            {"name": "Works", "icon": "💼", "url": "/work", "key": "work"},
+            {"name": "Article", "icon": "📝", "url": "/article", "key": "article"},
+            {"name": "Books", "icon": "📖", "url": "/book", "key": "book"},
+            {"name": "Games", "icon": "🎮", "url": "/game", "key": "game"},
+            {"name": "Musics", "icon": "🎵", "url": "/music", "key": "music"},
+            {"name": "Docs", "icon": "📚", "url": "/doc", "key": "doc"}
             ] %}
             {% for nav in navs %}
-                {% if nav.key == header %}
-                    <span class="nav-current">{{ nav.icon }}{{ nav.name }}</span>
-                {% else %}
-                    <a href="{{ nav.url }}">
-                        <span class="nav-link">{{ nav.icon }}{{ nav.name }}</span>
-                    </a>
-                {% endif %}
-                {% if not loop.last %}<span class="nav-separator">/</span>{% endif %}
+            {% if nav.key == header %}
+            <span class="nav-current">{{ nav.icon }}{{ nav.name }}</span>
+            {% else %}
+            <a href="{{ nav.url }}">
+                <span class="nav-link">{{ nav.icon }}{{ nav.name }}</span>
+            </a>
+            {% endif %}
+            {% if not loop.last %}<span class="nav-separator">/</span>{% endif %}
             {% endfor %}
         </div>
         <section>
             {% for article in data %}
             <div class="container">
-                <a style="display: block; padding-bottom:0.2rem; padding-top:0.2rem" href="{{ header }}/{{ article.id }}" class="link">
+                <a style="display: block; padding-bottom:0.2rem; padding-top:0.2rem"
+                    href="{{ header }}/{{ article.id }}" class="link">
                     <span>
                         <b>{{ article.title }}:</b>
                     </span>
@@ -72,16 +73,17 @@
                         {{ article.date }}
                     </time>
                     {% if article.thumbnail %}
-                        <img src="{{ article.thumbnail }}" alt="{{ article.title }}" class="thumbnail" />
+                    <img src="{{ article.thumbnail }}" alt="{{ article.title }}" class="thumbnail" />
                     {% endif %}
                 </a>
             </div>
             {% endfor %}
         </section>
+        <footer style="font-size: .8rem; color: #767676;">
+            © 2025 김규민
+        </footer>
     </main>
-    <footer style="font-size: .8rem; color: #767676;">
-        © 2025 김규민
-    </footer>
+
 </body>
 
 </html>

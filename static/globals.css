@@ -30,16 +30,6 @@ html {
   font-size: 1.125rem !important;
 }
 
-@media screen and (max-width: 900px) {
-  html {
-    font-size: 1.125rem !important;
-  }
-
-  body {
-    margin: 0.75rem 0.75rem !important;
-  }
-}
-
 a {
   text-decoration: none;
   color: #005ccc;
@@ -52,9 +42,6 @@ a:hover {
   color: #005ccc;
 }
 
-body {
-  margin: 1.3rem 2rem;
-}
 
 main {
   max-width: 42rem;
@@ -84,8 +71,7 @@ br {
 }
 
 blockquote {
-  background-color: #fcfcfc;
-  margin: 10px;
+  background-color: #EFEFEF;
   padding: 16px 20px;
   border-radius: 4px;
 }
@@ -209,4 +195,24 @@ hr {
 .header-container a.active h3 {
     color: white;
     background-color: black;
+}
+
+.paper {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  
+  padding: 2vw;
+  min-width: 50vw;
+
+  border: #000 1px solid;
+}
+
+.align-center {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+::-webkit-scrollbar {
+  display: none;
 }
