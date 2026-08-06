@@ -154,6 +154,137 @@ hr {
   margin-bottom: 2rem;
 }
 
+.nav-row {
+  margin-bottom: 0.35rem;
+}
+
+.nav-group-label {
+  display: inline-block;
+  min-width: 4.8rem;
+  box-sizing: border-box;
+  text-align: center;
+  background-color: #000;
+  color: #fff;
+  font-family: RobotoMono, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  margin-right: 0.6rem;
+  vertical-align: 1px;
+}
+
+/* 음악/영화 이미지 그리드 */
+.grid-section {
+  display: grid;
+  gap: 0;
+}
+
+.grid-square {
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+}
+
+.grid-wide {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.grid-4col {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+@media (max-width: 640px) {
+  .grid-4col {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.grid-item {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  white-space: normal;
+}
+
+.grid-item img,
+.grid-placeholder {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  background-color: #F2F2F2;
+}
+
+.grid-square .grid-item img,
+.grid-square .grid-placeholder {
+  aspect-ratio: 1 / 1;
+}
+
+.grid-wide .grid-item img,
+.grid-wide .grid-placeholder {
+  aspect-ratio: 16 / 9;
+}
+
+.grid-tall {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+@media (max-width: 640px) {
+  .grid-tall {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.grid-tall .grid-item img,
+.grid-tall .grid-placeholder {
+  aspect-ratio: 2 / 3;
+}
+
+.grid-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #767676;
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 0.6rem;
+  background-color: #000;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.25rem;
+}
+
+.grid-overlay b {
+  color: white;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.grid-overlay span {
+  color: white;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.grid-overlay time {
+  color: #767676;
+  font-family: RobotoMono, monospace;
+  font-size: 0.65rem;
+}
+
+.grid-item:hover .grid-overlay {
+  display: flex;
+}
+
 .main-title {
   font-weight: 700; 
   font-size: 2.5rem; 

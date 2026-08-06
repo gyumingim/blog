@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <title>글쓰기</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <link rel="icon" href="https://www.gyumingim.kro.kr/static/image/Profile.ico" type="image/x-icon">
+    <!-- CSS -->
+    <link rel="stylesheet" href="../static/normalize.css" />
+    <link rel="stylesheet" href="../static/globals.css?v=3" />
+    <!-- Highlight.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <!-- Markdown 미리보기 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+    <style>
+        .write-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        select,
+        input[type="text"] {
+            font-size: 0.85rem;
+            padding: 0.3rem 0.5rem;
+            border: 1px solid #000;
+            border-radius: 0;
+            background-color: #fff;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 12rem;
+            font-family: RobotoMono, Consolas, monospace;
+        }
+
+        main.paper {
+            max-width: none;
+            width: 92vw;
+        }
+
+        .split {
+            display: flex;
+            gap: 1rem;
+            align-items: stretch;
+        }
+
+        .split>* {
+            flex: 1;
+            min-width: 0;
+        }
+
+        @media (max-width: 900px) {
+            .split {
+                flex-direction: column;
+            }
+        }
+
+        .editor {
+            width: 100%;
+            height: 70vh;
+            box-sizing: border-box;
+            padding: 1rem;
+            border: 1px solid #000;
+            font-family: Consolas, Menlo, Monaco, "Courier New", monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            resize: none;
+            background-color: #FCFCFC;
+        }
+
+        .editor:focus {
+            outline: none;
+            background-color: #fff;
+        }
+
+        .btn {
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.3rem 0.8rem;
+            border: 1px solid #000;
+            background-color: #fff;
+            color: #000;
+            cursor: pointer;
+        }
+
+        .btn:hover,
+        .btn.active {
+            background-color: #000;
+            color: #fff;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-top: 0.7rem;
+        }
+
+        .status {
+            font-size: 0.8rem;
+            color: #767676;
+        }
+
+        .preview-pane {
+            border: 1px solid #000;
+            height: 70vh;
+            box-sizing: border-box;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background-color: #fff;
+        }
+
+        .preview-pane article h1,
+        .preview-pane article h2,
+        .preview-pane article h3,
+        .preview-pane article h4 {
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .preview-pane img {
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body class="align-center">
+    <main class="paper" style="width: 100%;">
+        <header>
+            <nav>
+                <a href="/">
+                    <h2 class="nav-title">김규민</h2>
+                    <span>gyumingim</span>
+                </a>
+            </nav>
+        </header>
+        <div class="header-container">
+            <span class="nav-current">✏️ Write</span>
+        </div>
+        <section>
+            <div class="write-controls">
+                <select id="category">
+                    <option value="article">📝 Article</option>
+                    <option value="work">💼 Work</option>
+                    <option value="award">🏆 Award</option>
+                    <option value="book">📖 Book</option>
+                    <option value="game">🎮 Game</option>
+                    <option value="music">🎵 Music</option>
+                    <option value="movie">🎬 Movie</option>
+                    <option value="youtube">📺 Youtube</option>
+                    <option value="project">🔧 Project</option>
+                    <option value="doc">📚 Doc</option>
+                </select>
+                <select id="post-select">
+                    <option value="new">+ 새 글</option>
+                </select>
+                <button class="btn" id="up-btn" title="목록에서 위로">↑</button>
+                <button class="btn" id="down-btn" title="목록에서 아래로">↓</button>
+                <input type="text" id="filename" placeholder="파일명 (예: 20260803_Hello.md)" />
+                <input type="file" id="thumb-file" accept="image/*" style="display: none;" />
+                <button class="btn" id="thumb-btn">🖼 썸네일</button>
+            </div>
+            <div class="split">
+                <textarea id="editor" class="editor" spellcheck="false"></textarea>
+                <div class="preview-pane">
+                    <h2 class="main-title" id="pv-title"></h2>
+                    <span style="font-size: 1.2rem; margin-right: 0.4rem;" id="pv-subtitle"></span>
+                    <time style="font-family:RobotoMono,monospace; font-size: .8rem;" id="pv-date"></time>
+                    <div style="text-align: center; margin: 1.5rem; display: none;" id="pv-thumb-wrap">
+                        <img id="pv-thumb" alt="썸네일" style="height:300px; object-fit:contain; display:inline-block;" />
+                    </div>
+                    <article id="pv-body" style="margin-top: 3rem; line-height: 1.5rem;"></article>
+                </div>
+            </div>
+            <div class="btn-row">
+                <input type="password" id="password" placeholder="비밀번호"
+                    style="width: 6rem; flex: none; font-size: 0.85rem; padding: 0.3rem 0.5rem; border: 1px solid #000; border-radius: 0; font-family: RobotoMono, Consolas, monospace;" />
+                <button class="btn" id="save-btn">저장</button>
+                <button class="btn" id="delete-btn" style="display: none;">삭제</button>
+                <button class="btn" id="discard-btn" style="display: none;">초안 버리기</button>
+                <span class="status" id="status"></span>
+            </div>
+        </section>
+        <footer style="font-size: .8rem; color: #767676;">
+            © 2025 김규민
+        </footer>
+    </main>
+
+    <script>
+        const categoryEl = document.getElementById('category');
+        const postSelectEl = document.getElementById('post-select');
+        const filenameEl = document.getElementById('filename');
+        const editorEl = document.getElementById('editor');
+        const saveBtn = document.getElementById('save-btn');
+        const deleteBtn = document.getElementById('delete-btn');
+        const discardBtn = document.getElementById('discard-btn');
+        const statusEl = document.getElementById('status');
+
+        let posts = [];
+
+        function today(sep) {
+            const d = new Date();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return [d.getFullYear(), mm, dd].join(sep);
+        }
+
+        function newTemplate() {
+            const nextId = posts.reduce((m, p) => Math.max(m, Number(p.id)), 0) + 1;
+            return `---\nid: ${nextId}\ntitle: ""\nsubtitle: ""\ndate: "${today('.')}"\nthumbnail: ""\n---\n#\n\n`;
+        }
+
+        async function fetchPosts() {
+            const res = await fetch(`/api/posts/${categoryEl.value}`);
+            posts = await res.json();
+            postSelectEl.innerHTML = '<option value="new">+ 새 글</option>' +
+                posts.map(p => `<option value="${p.id}">${p.id}. ${p.title}</option>`).join('');
+        }
+
+        async function loadPosts() {
+            await fetchPosts();
+            postSelectEl.value = 'new';
+            setNewMode();
+        }
+
+        // 목록을 다시 불러온 뒤 특정 글을 선택 상태로 유지
+        async function refreshList(selectId) {
+            await fetchPosts();
+            postSelectEl.value = String(selectId);
+            await loadPost(selectId);
+        }
+
+        function setNewMode() {
+            filenameEl.value = `${today('')}_.md`;
+            filenameEl.disabled = false;
+            editorEl.value = newTemplate();
+            deleteBtn.style.display = 'none';
+            setStatus('');
+            maybeRestoreDraft();
+            renderPreview();
+        }
+
+        async function loadPost(id) {
+            const res = await fetch(`/api/posts/${categoryEl.value}/${id}`);
+            if (!res.ok) { setStatus('불러오기 실패'); return; }
+            const data = await res.json();
+            filenameEl.value = data.filename;
+            filenameEl.disabled = true;
+            editorEl.value = data.content;
+            deleteBtn.style.display = '';
+            setStatus('');
+            maybeRestoreDraft();
+            renderPreview();
+        }
+
+        // ---------- 임시저장 (localStorage) ----------
+        function draftKey() { return `draft:${categoryEl.value}:${postSelectEl.value}`; }
+        function saveDraft() { localStorage.setItem(draftKey(), editorEl.value); }
+
+        function maybeRestoreDraft() {
+            const draft = localStorage.getItem(draftKey());
+            if (draft && draft !== editorEl.value) {
+                editorEl.value = draft;
+                discardBtn.style.display = '';
+                setStatus('임시저장 글을 복구했습니다');
+            } else {
+                discardBtn.style.display = 'none';
+            }
+        }
+
+        function discardDraft() {
+            localStorage.removeItem(draftKey());
+            discardBtn.style.display = 'none';
+            postSelectEl.value === 'new' ? setNewMode() : loadPost(postSelectEl.value);
+        }
+
+        async function save() {
+            const isNew = postSelectEl.value === 'new';
+            const url = isNew
+                ? `/api/posts/${categoryEl.value}`
+                : `/api/posts/${categoryEl.value}/${postSelectEl.value}`;
+            const res = await fetch(url, {
+                method: isNew ? 'POST' : 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    filename: filenameEl.value.trim(),
+                    content: editorEl.value,
+                    password: document.getElementById('password').value
+                })
+            });
+            const data = await res.json();
+            if (!res.ok) { setStatus(data.detail || '저장 실패'); return; }
+            localStorage.removeItem(draftKey());
+            discardBtn.style.display = 'none';
+            if (isNew) {
+                // 방금 만든 글을 편집 모드로 유지
+                const m = editorEl.value.match(/^id:\s*(\d+)/m);
+                if (m) { await refreshList(m[1]); } else { await loadPosts(); }
+            }
+            setStatus(`저장 완료 (${data.filename})`);
+        }
+
+        async function deletePost() {
+            if (postSelectEl.value === 'new') return;
+            if (!confirm('이 글을 정말 삭제할까요?')) return;
+            const res = await fetch(`/api/posts/${categoryEl.value}/${postSelectEl.value}`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password: document.getElementById('password').value })
+            });
+            const data = await res.json();
+            if (!res.ok) { setStatus(data.detail || '삭제 실패'); return; }
+            localStorage.removeItem(draftKey());
+            await loadPosts();
+            setStatus(`삭제 완료 (${data.filename})`);
+        }
+
+        async function movePost(direction) {
+            if (postSelectEl.value === 'new') { setStatus('이동할 글을 먼저 선택하세요'); return; }
+            const res = await fetch(`/api/posts/${categoryEl.value}/${postSelectEl.value}/move`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password: document.getElementById('password').value, direction })
+            });
+            const data = await res.json();
+            if (!res.ok) { setStatus(data.detail || '이동 실패'); return; }
+            await refreshList(data.id);
+            setStatus('순서 변경 완료');
+        }
+
+        // frontmatter에서 값 추출 (title: "..." 형태)
+        function metaValue(fm, key) {
+            const m = fm.match(new RegExp(`^${key}:\\s*"?([^"\\n]*)"?\\s*$`, 'm'));
+            return m ? m[1].trim() : '';
+        }
+
+        function renderPreview() {
+            const raw = editorEl.value;
+            const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n?/);
+            const fm = fmMatch ? fmMatch[1] : '';
+            const body = fmMatch ? raw.slice(fmMatch[0].length) : raw;
+
+            document.getElementById('pv-title').textContent = metaValue(fm, 'title') || '(제목 없음)';
+            document.getElementById('pv-subtitle').textContent = metaValue(fm, 'subtitle');
+            document.getElementById('pv-date').textContent = metaValue(fm, 'date');
+
+            const thumb = metaValue(fm, 'thumbnail');
+            const thumbWrap = document.getElementById('pv-thumb-wrap');
+            if (thumb) {
+                document.getElementById('pv-thumb').src = '/static/image/' + thumb;
+                thumbWrap.style.display = 'block';
+            } else {
+                thumbWrap.style.display = 'none';
+            }
+
+            const bodyEl = document.getElementById('pv-body');
+            bodyEl.innerHTML = marked.parse(body);
+            bodyEl.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));
+        }
+
+
+        function setStatus(msg) { statusEl.textContent = msg; }
+
+        categoryEl.addEventListener('change', loadPosts);
+        postSelectEl.addEventListener('change', () => {
+            postSelectEl.value === 'new' ? setNewMode() : loadPost(postSelectEl.value);
+        });
+        saveBtn.addEventListener('click', save);
+        deleteBtn.addEventListener('click', deletePost);
+        discardBtn.addEventListener('click', discardDraft);
+        document.getElementById('up-btn').addEventListener('click', () => movePost('up'));
+        document.getElementById('down-btn').addEventListener('click', () => movePost('down'));
+        editorEl.addEventListener('input', () => { renderPreview(); saveDraft(); });
+
+        // ---------- 이미지 업로드 ----------
+        async function uploadImage(file, name) {
+            const finalName = name || file.name;
+            const form = new FormData();
+            form.append('file', file, finalName);
+            form.append('password', document.getElementById('password').value);
+            const res = await fetch('/api/upload', { method: 'POST', body: form });
+            const data = await res.json();
+            if (!res.ok) { setStatus(data.detail || '업로드 실패'); return null; }
+            if (data.existing) setStatus(`기존 이미지 사용 (${data.filename})`);
+            return data.filename;
+        }
+
+        function insertAtCursor(text) {
+            const start = editorEl.selectionStart, end = editorEl.selectionEnd;
+            editorEl.value = editorEl.value.slice(0, start) + text + editorEl.value.slice(end);
+            editorEl.selectionStart = editorEl.selectionEnd = start + text.length;
+            editorEl.focus();
+            renderPreview();
+            saveDraft();
+        }
+
+        // 썸네일 업로드: static/image에 저장 후 frontmatter의 thumbnail에 자동 입력
+        const thumbFileEl = document.getElementById('thumb-file');
+        document.getElementById('thumb-btn').addEventListener('click', () => thumbFileEl.click());
+        thumbFileEl.addEventListener('change', async () => {
+            const f = thumbFileEl.files[0];
+            thumbFileEl.value = '';
+            if (!f) return;
+            const filename = await uploadImage(f);
+            if (!filename) return;
+            if (/^thumbnail:.*$/m.test(editorEl.value)) {
+                editorEl.value = editorEl.value.replace(/^thumbnail:.*$/m, `thumbnail: "${filename}"`);
+            }
+            renderPreview();
+            saveDraft();
+            setStatus(`썸네일 업로드 완료 (${filename})`);
+        });
+
+        // 본문 이미지: 드래그&드롭 또는 붙여넣기 → 업로드 후 커서 위치에 마크다운 삽입
+        editorEl.addEventListener('dragover', e => e.preventDefault());
+        editorEl.addEventListener('drop', async e => {
+            e.preventDefault();
+            for (const f of e.dataTransfer.files) {
+                if (!f.type.startsWith('image/')) continue;
+                const filename = await uploadImage(f);
+                if (filename) insertAtCursor(`![](/static/image/${filename})\n`);
+            }
+        });
+        editorEl.addEventListener('paste', async e => {
+            const images = [...e.clipboardData.items].filter(i => i.type.startsWith('image/'));
+            if (!images.length) return;
+            e.preventDefault();
+            for (const item of images) {
+                const f = item.getAsFile();
+                const ext = (f.type.split('/')[1] || 'png').replace('svg+xml', 'png');
+                const filename = await uploadImage(f, `paste_${Date.now()}.${ext}`);
+                if (filename) insertAtCursor(`![](/static/image/${filename})\n`);
+            }
+        });
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); }
+        });
+
+        loadPosts();
+    </script>
+</body>
+
+</html>

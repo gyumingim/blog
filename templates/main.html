@@ -23,7 +23,7 @@
     <meta name="twitter:image" content="https://www.gyumingim.kro.kr/static/image/Profile.png">
     <!-- CSS -->
     <link rel="stylesheet" href="../static/normalize.css" />
-    <link rel="stylesheet" href="../static/globals.css" />
+    <link rel="stylesheet" href="../static/globals.css?v=3" />
 </head>
 
 <body class="align-center">
@@ -37,27 +37,61 @@
             </nav>
         </header>
         <div class="header-container">
-            {% set navs = [
-            {"name": "About", "icon": "👤", "url": "/", "key": "about"},
+            {% set nav_groups = [
+            {"label": "Day On", "navs": [
             {"name": "Awards", "icon": "🏆", "url": "/award", "key": "award"},
             {"name": "Works", "icon": "💼", "url": "/work", "key": "work"},
             {"name": "Article", "icon": "📝", "url": "/article", "key": "article"},
+            {"name": "Docs", "icon": "📚", "url": "/doc", "key": "doc"}
+            ]},
+            {"label": "Day Off", "navs": [
             {"name": "Books", "icon": "📖", "url": "/book", "key": "book"},
             {"name": "Games", "icon": "🎮", "url": "/game", "key": "game"},
             {"name": "Musics", "icon": "🎵", "url": "/music", "key": "music"},
-            {"name": "Docs", "icon": "📚", "url": "/doc", "key": "doc"}
+            {"name": "Movies", "icon": "🎬", "url": "/movie", "key": "movie"},
+            {"name": "Youtube", "icon": "📺", "url": "/youtube", "key": "youtube"},
+            {"name": "Projects", "icon": "🔧", "url": "/project", "key": "project"}
+            ]}
             ] %}
-            {% for nav in navs %}
-            {% if nav.key == header %}
-            <span class="nav-current">{{ nav.icon }}{{ nav.name }}</span>
-            {% else %}
-            <a href="{{ nav.url }}">
-                <span class="nav-link">{{ nav.icon }}{{ nav.name }}</span>
-            </a>
-            {% endif %}
-            {% if not loop.last %}<span class="nav-separator">/</span>{% endif %}
+            <div class="nav-row">
+                <a href="/"><span class="nav-link">👤About</span></a>
+            </div>
+            {% for group in nav_groups %}
+            <div class="nav-row">
+                <span class="nav-group-label">{{ group.label }}</span>
+                {% for nav in group.navs %}
+                {% if nav.key == header %}
+                <span class="nav-current">{{ nav.icon }}{{ nav.name }}</span>
+                {% else %}
+                <a href="{{ nav.url }}">
+                    <span class="nav-link">{{ nav.icon }}{{ nav.name }}</span>
+                </a>
+                {% endif %}
+                {% if not loop.last %}<span class="nav-separator">/</span>{% endif %}
+                {% endfor %}
+            </div>
             {% endfor %}
         </div>
+        {% set grid_classes = {"music": "grid-square", "movie": "grid-tall", "project": "grid-wide", "book": "grid-tall", "game": "grid-tall", "youtube": "grid-square grid-4col"} %}
+        {% if header in grid_classes %}
+        <section class="grid-section {{ grid_classes[header] }}">
+            {% for article in data %}
+            <a href="{{ article.link if article.link else header ~ '/' ~ article.id }}" class="grid-item"
+                {% if article.link %}target="_blank" rel="noopener"{% endif %}>
+                {% if article.thumbnail %}
+                <img src="{{ article.thumbnail }}" alt="{{ article.title }}" loading="lazy" />
+                {% else %}
+                <div class="grid-placeholder"><span>{{ article.title }}</span></div>
+                {% endif %}
+                <div class="grid-overlay">
+                    <b>{{ article.title }}</b>
+                    <span>{{ article.subtitle }}</span>
+                    <time>{{ article.date }}</time>
+                </div>
+            </a>
+            {% endfor %}
+        </section>
+        {% else %}
         <section>
             {% for article in data %}
             <div class="container">
@@ -79,6 +113,7 @@
             </div>
             {% endfor %}
         </section>
+        {% endif %}
         <footer style="font-size: .8rem; color: #767676;">
             © 2025 김규민
         </footer>
