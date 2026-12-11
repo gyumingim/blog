@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers 정적 사이트 설정. 먼저 `python build_static.py` 로 dist/ 를 만든 뒤 `npx wrangler deploy`.
+  "name": "gyumingim-blog",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

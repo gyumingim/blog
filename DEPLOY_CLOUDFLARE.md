@@ -38,3 +38,9 @@ Cloudflare 대시보드 → Workers & Pages → 만들기 → Pages → Git 에 
 - 도메인이 Cloudflare DNS 에 있으면 자동 설정. 아니면 안내대로 CNAME 을 `<프로젝트>.pages.dev` 로 건다.
 - 지금 쓰는 도메인을 옮기면 기존 라즈베리파이 서버(`.github/workflows/deploy.yml`)와 DNS 가 겹치니, 옮길 때 한쪽만 가리키게 한다.
 - HTML 안의 canonical·og 주소는 지금 도메인(`www.gyumingim.kro.kr`)으로 박혀 있다. 도메인을 바꾸면 `templates/*.html` 에서 같이 바꾼다.
+
+## 실제 배포 방식 (2026-12-11)
+Cloudflare Pages 새 프로젝트 생성이 Workers 로 통합되어, **Workers 정적 자산** 으로 배포함.
+- 설정: `wrangler.jsonc` (assets 디렉터리 `dist`, `/project` → `project.html`, 없는 주소 → `404.html`)
+- 배포: `python build_static.py` 후 `npx wrangler deploy`
+- 주소: https://gyumingim-blog.a31620504.workers.dev
